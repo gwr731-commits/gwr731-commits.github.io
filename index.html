@@ -151,6 +151,9 @@ $('gyro').onclick=function(){var btn=this;
  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().then(function(r){if(r==='granted')start();else btn.textContent='未授权 · 还是用手指拖吧'}).catch(function(){btn.textContent='未授权 · 还是用手指拖吧'})}
  else if(typeof DeviceOrientationEvent!=='undefined'){start()}
  else{btn.textContent='这台设备没有陀螺仪'}};
+
+var gyroTried=false;
+document.addEventListener('pointerdown',function(){if(gyroTried)return;gyroTried=true;if(!gyroOn)$('gyro').click();},{passive:true});
 var cd=null;
 scene.addEventListener('pointerdown',function(e){cd={x:e.clientX,y:e.clientY,m:0};scene.setPointerCapture(e.pointerId)});
 scene.addEventListener('pointermove',function(e){if(!cd)return;var dx=e.clientX-cd.x,dy=e.clientY-cd.y;cd.m=Math.max(cd.m,Math.hypot(dx,dy));if(cd.m<6)return;tiltTo(clamp(dx/(.28*scene.clientWidth),-1,1),clamp(dy/(.24*scene.clientHeight),-1,1))});
